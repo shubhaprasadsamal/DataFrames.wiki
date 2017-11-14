@@ -26,6 +26,14 @@ ordersRDDMap.select("order_status").take(10).foreach(println)
 
 ordersRDDMap.select("order_id","order_date","order_customer_id","order_status").take(10).foreach(println)
 
+####Filter:
+
+ordersRDDMap.filter(ordersRDDMap("order_status") === "COMPLETE").take(10).foreach(println)
+
+ordersRDDMap.filter(ordersRDDMap("order_status") === "COMPLETE").show(10)
+
+ordersRDDMap.filter(ordersRDDMap("order_status") === "COMPLETE" or ordersRDDMap("order_status") === "CLOSED").show(10)
+
 #### Register as Temp Table:
 
 < import org.apache.spark.{SparkConf,SparkContext}
@@ -43,3 +51,9 @@ import sqlcontext.implicits._ >
 ordersRDDMap.registerTempTable("orders")
 
 sqlContext.sql("select * from orders limit 10").collect().foreach(println)
+
+### DataFrame Assignment:
+
+#### Get the revenue for closed and completed order for each day:
+
+* Orders
