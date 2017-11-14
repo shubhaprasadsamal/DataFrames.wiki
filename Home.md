@@ -56,4 +56,17 @@ sqlContext.sql("select * from orders limit 10").collect().foreach(println)
 
 #### Get the revenue for closed and completed order for each day:
 
-** Orders
+* Orders Data frame
+
+case class orders (
+
+     | order_id: Int,
+
+     | order_date: String,
+
+     | order_customer_id: Int,
+
+     | order_status: String);
+
+val ordersRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
+
