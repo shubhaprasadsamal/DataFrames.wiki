@@ -56,4 +56,4 @@ sqlContext.sql("select * from orders limit 10").collect().foreach(println)
 
 #### Get the revenue for closed and completed order for each day:
 
-* Orders
+** Orders
