@@ -26,7 +26,7 @@ ordersRDDMap.select("order_status").take(10).foreach(println)
 
 ordersRDDMap.select("order_id","order_date","order_customer_id","order_status").take(10).foreach(println)
 
-*** Register as Temp Table:
+***Register as Temp Table:
 
 < import org.apache.spark.{SparkConf,SparkContext}
 
