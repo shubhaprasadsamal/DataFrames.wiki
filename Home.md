@@ -80,6 +80,9 @@ val ordersDF = ordersRDD.map( x=> {
      | }).toDF()
 
 
+ordersDF.registerTempTable("ordersT")
+
+
 * Order_items Data frame
 
 
@@ -110,3 +113,4 @@ val orderItemsDF = orderItemsRDD.map(x => {
      | }).toDF()
 
 
+orderItemsDF.registerTempTable("orderItemsT")
