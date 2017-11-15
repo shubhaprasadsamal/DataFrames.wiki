@@ -70,3 +70,43 @@ case class orders (
 
 val ordersRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
 
+
+val ordersDF = ordersRDD.map( x=> {
+
+     | val r = x.split(",")
+
+     | orders(r(0).toInt,r(1),r(2).toInt,r(3))
+
+     | }).toDF()
+
+
+* Order_items Data frame
+
+
+case class order_items(
+
+     | order_item_id: Int,
+
+     | order_item_order_id: Int,
+
+     | order_item_product_id: Int,
+
+     | order_item_quantity: Int,
+
+     | order_item_subtotal: Float,
+
+     | order_item_product_price: Float);
+
+
+val orderItemsRDD = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/order_items")
+
+
+val orderItemsDF = orderItemsRDD.map(x => {
+
+     | val r = x.split(",")
+
+     | order_items(r(0).toInt,r(1).toInt,r(2).toInt,r(3).toInt,r(4).toFloat,r(5).toFloat)
+
+     | }).toDF()
+
+
