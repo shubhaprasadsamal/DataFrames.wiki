@@ -80,9 +80,6 @@ val ordersDF = ordersRDD.map( x=> {
      | }).toDF()
 
 
-ordersDF.registerTempTable("ordersT")
-
-
 * Order_items Data frame
 
 
@@ -113,10 +110,27 @@ val orderItemsDF = orderItemsRDD.map(x => {
      | }).toDF()
 
 
-orderItemsDF.registerTempTable("orderItemsT")
+* Solution with DataFrame:
+
+val ordersDFFilter = ordersDF.filter(ordersDF("order_status") === "COMPLETE" OR ordersDF("order_status") === "CLOSED")
+
+
+val join = ordersDFFilter.join (orderItemsDF,ordersDFFilter("order_id") === orderItemsDF("order_item_order_id"))
+
+
+val joinDF = join.groupBy("order_date").agg(sum("order_item_sub_total"))
+
+joinDF.count()
+
 
 
 * Solution With sqlContext:
+
+
+ordersDF.registerTempTable("ordersT")
+
+orderItemsDF.registerTempTable("orderItemsT")
+
 
 sqlContext.sql("select ordersT.order_date,sum(orderItemsT.order_item_subtotal) daily_revenue from ordersT, orderItemsT where ordersT.order_id = orderItemsT.order_item_order_id and ordersT.order_status in ('COMPLETE','CLOSED') group by ordersT.order_date").count()
 
