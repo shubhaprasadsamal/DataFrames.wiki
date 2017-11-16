@@ -114,3 +114,12 @@ val orderItemsDF = orderItemsRDD.map(x => {
 
 
 orderItemsDF.registerTempTable("orderItemsT")
+
+
+* Solution With sqlContext:
+
+sqlContext.sql("select ordersT.order_date,sum(orderItemsT.order_item_subtotal) daily_revenue from ordersT, orderItemsT where ordersT.order_id = orderItemsT.order_item_order_id and ordersT.order_status in ('COMPLETE','CLOSED') group by ordersT.order_date").count()
+
+OR
+
+sqlContext.sql("select ordersT.order_date,sum(orderItemsT.order_item_subtotal) daily_revenue from ordersT join orderItemsT on ordersT.order_id = orderItemsT.order_item_order_id and ordersT.order_status in ('COMPLETE','CLOSED') group by ordersT.order_date")
