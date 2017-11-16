@@ -30,6 +30,8 @@ ordersRDDMap.select("order_id","order_date","order_customer_id","order_status").
 
 ordersRDDMap.filter(ordersRDDMap("order_status") === "COMPLETE").take(10).foreach(println)
 
+* show() will give you different look of data:
+
 ordersRDDMap.filter(ordersRDDMap("order_status") === "COMPLETE").show(10)
 
 ordersRDDMap.filter(ordersRDDMap("order_status") === "COMPLETE" or ordersRDDMap("order_status") === "CLOSED").show(10)
